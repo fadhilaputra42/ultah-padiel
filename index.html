@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Undangan Ulang Tahun — Fadhil</title>
+<!-- Tailwind (CDN, ringan dipakai hanya untuk utility classes) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: ui-serif, Georgia, 'Cormorant Garamond', serif; background:#f3f4f6; }
+  .card { max-width:640px; margin:40px auto; background:white; border-radius:16px; overflow:hidden; box-shadow:0 8px 30px rgba(2,6,23,0.08); }
+  .cover { height:260px; background:linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15)), url('https://placehold.co/1200x800/6b7280/ffffff?text=Fadhil%27s+Birthday') center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:white; text-align:center; }
+  .cover h1 { font-size:32px; letter-spacing:1px; margin:0; font-weight:700; text-transform:uppercase; }
+  .cover p { margin-top:6px; opacity:0.95; font-style:italic; }
+  .content { padding:22px; display:none; }
+  .btn { cursor:pointer; }
+  .small { font-size:14px; color:#6b7280; }
+  .rsvp-message { display:none; padding:10px; border-radius:8px; margin-top:12px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div id="cover" class="cover">
+      <div class="px-6">
+        <h1>Pesta Ulang Tahun Fadhil</h1>
+        <p class="small">Anda Diundang — Tekan tombol di bawah untuk membuka undangan</p>
+      </div>
+    </div>
+
+    <div class="p-6 text-center" id="openArea">
+      <button id="openBtn" class="btn w-full bg-gray-900 text-white py-3 rounded-full font-semibold hover:scale-105 transition-transform">Buka Undangan</button>
+    </div>
+
+    <div id="details" class="content p-6">
+      <p class="small text-gray-600 mb-2">Assalamualaikum Warahmatullahi Wabarakatuh</p>
+      <h2 class="text-2xl font-bold text-gray-800 mb-1">Selamat Ulang Tahun, Fadhil 🎉</h2>
+      <p class="text-gray-600 mb-4">Ulang tahun: <strong>8 Oktober 2025</strong></p>
+
+      <div class="mb-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
+        <h3 class="font-semibold text-gray-700">Detail Perayaan</h3>
+        <p class="mt-2 text-gray-700"><strong>Hari/Tanggal:</strong> Sabtu, 11 Oktober 2025</p>
+        <p class="text-gray-700"><strong>Waktu:</strong> 15.45 WIB – selesai</p>
+        <p class="text-gray-700"><strong>Tempat:</strong> Kedai Java Dewiosa</p>
+      </div>
+
+      <div class="mb-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
+        <h3 class="font-semibold text-gray-700">Arah & Lokasi</h3>
+        <p class="mt-2 text-gray-600">Klik tombol di bawah untuk membuka lokasi di Google Maps.</p>
+        <a href="https://maps.app.goo.gl/gHWsci4cXVUxXV4j7" target="_blank" class="inline-block mt-3 px-4 py-2 bg-gray-800 text-white rounded-full">Buka di Google Maps</a>
+      </div>
+
+      <div class="mb-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
+        <h3 class="font-semibold text-gray-700">Konfirmasi Kehadiran (RSVP)</h3>
+        <p class="mt-2 text-gray-600">Masukkan nama kemudian pilih 'Ya' atau 'Tidak'. Data disimpan di perangkatmu (tidak dikirim ke server).</p>
+        <input id="nameInput" type="text" placeholder="Masukkan nama..." class="w-full p-3 rounded-md border mt-3" />
+        <div class="flex gap-3 mt-3">
+          <button id="yesBtn" class="flex-1 py-2 rounded-full bg-green-600 text-white">Ya, saya akan datang</button>
+          <button id="noBtn" class="flex-1 py-2 rounded-full bg-red-600 text-white">Maaf, tidak bisa</button>
+        </div>
+        <div id="rsvpMsg" class="rsvp-message"></div>
+      </div>
+
+      <div class="mt-4 text-center">
+        <p class="font-semibold text-gray-700">Doa Ulang Tahun</p>
+        <p dir="rtl" class="text-xl mt-2">اللّهُمَّ اجعل عُمري زِيادةً لي في كل خير، وبارك لي في صحّتي ورِزقي، واغفر لي ما مضى، وأصلح لي ما بَقِي.</p>
+        <p class="mt-2 text-gray-500 italic small">"Ya Allah, jadikanlah umurku sebagai penambah bagiku dalam setiap kebaikan. Berkahilah aku dalam kesehatan dan rezekiku..."</p>
+      </div>
+
+      <div class="mt-6 text-center small text-gray-500">Sampai jumpa — Fadhil</div>
+    </div>
+  </div>
+
+<script>
+  // Tombol buka undangan (lebih ringan, tanpa dependency eksternal)
+  const openBtn = document.getElementById('openBtn');
+  const details = document.getElementById('details');
+  const openArea = document.getElementById('openArea');
+  const cover = document.getElementById('cover');
+
+  openBtn.addEventListener('click', () => {
+    // sembunyikan cover & tombol, tampilkan detail
+    cover.style.display = 'none';
+    openArea.style.display = 'none';
+    details.style.display = 'block';
+    // smooth scroll ke atas kartu
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Simple RSVP -> simpan ke localStorage agar tetap ada di perangkat
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const nameInput = document.getElementById('nameInput');
+  const rsvpMsg = document.getElementById('rsvpMsg');
+
+  function showMessage(text, color) {
+    rsvpMsg.textContent = text;
+    rsvpMsg.style.display = 'block';
+    rsvpMsg.style.backgroundColor = color;
+    rsvpMsg.style.color = color === '#DCFCE7' ? '#065F46' : '#7F1D1D';
+  }
+
+  yesBtn.addEventListener('click', () => {
+    const name = nameInput.value.trim();
+    if (!name) {
+      showMessage('Mohon masukkan nama terlebih dahulu.', '#FEE2E2');
+      return;
+    }
+    const entry = { name, status: 'hadir', time: new Date().toISOString() };
+    // Ambil array existing lalu simpan kembali
+    const arr = JSON.parse(localStorage.getItem('rsvps') || '[]');
+    arr.push(entry);
+    localStorage.setItem('rsvps', JSON.stringify(arr));
+    showMessage('Terima kasih! Konfirmasi hadirmu sudah tersimpan di perangkat.', '#DCFCE7');
+  });
+
+  noBtn.addEventListener('click', () => {
+    const name = nameInput.value.trim();
+    if (!name) {
+      showMessage('Mohon masukkan nama terlebih dahulu.', '#FEE2E2');
+      return;
+    }
+    const entry = { name, status: 'tidak hadir', time: new Date().toISOString() };
+    const arr = JSON.parse(localStorage.getItem('rsvps') || '[]');
+    arr.push(entry);
+    localStorage.setItem('rsvps', JSON.stringify(arr));
+    showMessage('Terima kasih! Konfirmasi tidak hadir sudah tersimpan di perangkat.', '#FEE2E7');
+  });
+
+  // optional: kalau user sudah pernah confirm, tampilkan pesan kecil saat membuka detail
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      const arr = JSON.parse(localStorage.getItem('rsvps') || '[]');
+      if (arr.length > 0) {
+        const last = arr[arr.length - 1];
+        // tampilkan ringkasan kecil
+        const note = document.createElement('div');
+        note.className = 'mt-3 small text-gray-600';
+        note.textContent = `Terakhir dikonfirmasi: ${last.name} — ${last.status === 'hadir' ? 'Hadir' : 'Tidak hadir'}.`;
+        details.insertBefore(note, details.firstChild);
+      }
+    } catch (e) { /* ignore */ }
+  });
+</script>
+
+</body>
+</html>
